@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Forge Fitness — a high-energy gym and fitness studio. Strength, HIIT, Yoga, Boxing, CrossFit and more. Book a free trial today." />
+  <title>Forge Fitness — Forge Your Strongest Self</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+</head>
+<body>
+  <!-- ============================= NAVBAR (shared) ============================= -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand" data-nav="home" aria-label="Forge Fitness home">
+        <span class="brand-mark">⚡</span>
+        <span class="brand-text">FORGE<span class="brand-accent">FITNESS</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#home"       class="nav-link" data-nav="home">Home</a>
+        <a href="#programs"   class="nav-link" data-nav="programs">Programs</a>
+        <a href="#trainers"   class="nav-link" data-nav="trainers">Trainers</a>
+        <a href="#membership" class="nav-link" data-nav="membership">Membership</a>
+        <a href="#membership" class="nav-cta"  data-nav="membership">Book a Free Trial</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- ============================= HOME ============================= -->
+    <section class="page" id="page-home" data-page="home">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p class="hero-eyebrow">Welcome to the grind</p>
+          <h1 class="hero-title">FORGE YOUR<br /><span class="accent">STRONGEST SELF</span></h1>
+          <p class="hero-tagline">No shortcuts. No excuses. Just raw results. Train hard, train smart, and become unstoppable.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" data-nav="membership">Book a Free Trial</button>
+            <button class="btn btn-ghost btn-lg" data-nav="programs">Explore Programs</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats strip -->
+      <div class="stats-strip">
+        <div class="stat"><span class="stat-num" data-count="500">0</span><span class="stat-plus">+</span><span class="stat-label">Members</span></div>
+        <div class="stat"><span class="stat-num" data-count="12">0</span><span class="stat-label">Expert Trainers</span></div>
+        <div class="stat"><span class="stat-num" data-count="8">0</span><span class="stat-label">Years Strong</span></div>
+        <div class="stat"><span class="stat-num" data-count="30">0</span><span class="stat-plus">+</span><span class="stat-label">Weekly Classes</span></div>
+      </div>
+
+      <!-- Popular Programs preview -->
+      <section class="section">
+        <div class="section-head">
+          <p class="section-eyebrow">Train with purpose</p>
+          <h2 class="section-title">Popular Programs</h2>
+        </div>
+        <div class="cards-grid" id="homeProgramsGrid"><!-- injected by script.js --></div>
+        <div class="section-more">
+          <button class="btn btn-outline" data-nav="programs">View All Programs →</button>
+        </div>
+      </section>
+
+      <!-- Why Forge -->
+      <section class="section why">
+        <div class="section-head">
+          <p class="section-eyebrow">The Forge difference</p>
+          <h2 class="section-title">Why Forge</h2>
+        </div>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-icon">🔥</div>
+            <h3>Results-Driven Coaching</h3>
+            <p>Every session has a purpose. Our certified coaches build programs around your goals and push you past your limits.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">🏋️</div>
+            <h3>Elite Equipment</h3>
+            <p>Premium racks, free weights, and functional zones — 8,000 sq ft of gear built to handle everything you throw at it.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">🤝</div>
+            <h3>Community That Lifts</h3>
+            <p>Train alongside people who show up hungry. The Forge community keeps you accountable and celebrates every PR.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA banner -->
+      <section class="cta-banner">
+        <h2>Ready to change your life?</h2>
+        <p>Your first session is on us. No pressure, just progress.</p>
+        <button class="btn btn-primary btn-lg" data-nav="membership">Claim Your Free Trial</button>
+      </section>
+    </section>
+
+    <!-- ============================= PROGRAMS ============================= -->
+    <section class="page" id="page-programs" data-page="programs" hidden>
+      <div class="page-header">
+        <h1 class="page-title">Our <span class="accent">Programs</span></h1>
+        <p class="page-sub">From first rep to elite performance — find the training that matches your fire.</p>
+      </div>
+
+      <div class="filter-bar" id="programFilters" role="group" aria-label="Filter programs by difficulty">
+        <button class="filter-btn is-active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="Beginner">Beginner</button>
+        <button class="filter-btn" data-filter="Intermediate">Intermediate</button>
+        <button class="filter-btn" data-filter="Advanced">Advanced</button>
+      </div>
+
+      <div class="cards-grid" id="programsGrid"><!-- injected by script.js --></div>
+      <p class="empty-state" id="programsEmpty" hidden>No programs match that filter yet — check back soon!</p>
+    </section>
+
+    <!-- ============================= TRAINERS ============================= -->
+    <section class="page" id="page-trainers" data-page="trainers" hidden>
+      <div class="page-header">
+        <h1 class="page-title">Meet the <span class="accent">Trainers</span></h1>
+        <p class="page-sub">Hover over a coach to learn what makes them tick. These are the people in your corner.</p>
+      </div>
+      <div class="trainers-grid" id="trainersGrid"><!-- injected by script.js --></div>
+    </section>
+
+    <!-- ============================= MEMBERSHIP & CONTACT ============================= -->
+    <section class="page" id="page-membership" data-page="membership" hidden>
+      <div class="page-header">
+        <h1 class="page-title">Membership &amp; <span class="accent">Contact</span></h1>
+        <p class="page-sub">Pick your plan, book your free trial, and let's get to work.</p>
+      </div>
+
+      <!-- Pricing -->
+      <section class="section pricing" id="pricingGrid"><!-- injected by script.js --></section>
+
+      <!-- Contact + hours -->
+      <section class="contact-wrap">
+        <div class="contact-form-col">
+          <h2 class="section-title small">Book Your Free Trial</h2>
+          <p class="muted">Fill in your details and a coach will reach out within 24 hours.</p>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="cName">Full Name *</label>
+                <input type="text" id="cName" name="name" autocomplete="name" required />
+                <span class="field-error" data-error-for="cName"></span>
+              </div>
+              <div class="form-field">
+                <label for="cEmail">Email *</label>
+                <input type="email" id="cEmail" name="email" autocomplete="email" required />
+                <span class="field-error" data-error-for="cEmail"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="cPhone">Phone</label>
+                <input type="tel" id="cPhone" name="phone" autocomplete="tel" />
+                <span class="field-error" data-error-for="cPhone"></span>
+              </div>
+              <div class="form-field">
+                <label for="cProgram">Preferred Program</label>
+                <select id="cProgram" name="program">
+                  <option value="">No preference</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="cMessage">Message</label>
+              <textarea id="cMessage" name="message" rows="4" placeholder="Tell us about your goals..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Send Inquiry</button>
+            <p class="form-success" id="formSuccess" hidden>🎉 Thanks! Your inquiry is in — a Forge coach will be in touch within 24 hours.</p>
+          </form>
+        </div>
+
+        <aside class="contact-info-col">
+          <div class="info-card">
+            <h3>📍 Location</h3>
+            <p>1200 Ironworks Ave<br />Forge District, Austin, TX 78701</p>
+          </div>
+          <div class="info-card">
+            <h3>🕒 Gym Hours</h3>
+            <ul class="hours-list">
+              <li><span>Mon – Fri</span><span>5:00 AM – 11:00 PM</span></li>
+              <li><span>Saturday</span><span>6:00 AM – 9:00 PM</span></li>
+              <li><span>Sunday</span><span>7:00 AM – 8:00 PM</span></li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>📞 Get in Touch</h3>
+            <p>Phone: (512) 555-0142<br />Email: hello@forgefitness.com</p>
+          </div>
+        </aside>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- ============================= FOOTER (shared) ============================= -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">FORGE<span class="brand-accent">FITNESS</span></span>
+        <p>Forge your strongest self. Train hard, live strong.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="#home" data-nav="home">Home</a>
+          <a href="#programs" data-nav="programs">Programs</a>
+          <a href="#trainers" data-nav="trainers">Trainers</a>
+          <a href="#membership" data-nav="membership">Membership</a>
+        </div>
+        <div class="footer-col">
+          <h4>Hours</h4>
+          <p>Mon–Fri: 5AM–11PM</p>
+          <p>Sat: 6AM–9PM</p>
+          <p>Sun: 7AM–8PM</p>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>1200 Ironworks Ave, Austin, TX</p>
+          <p>(512) 555-0142</p>
+          <p>hello@forgefitness.com</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> Forge Fitness. All rights reserved.</p>
+      <div class="socials">
+        <a href="#membership" data-nav="membership" aria-label="Instagram">IG</a>
+        <a href="#membership" data-nav="membership" aria-label="Facebook">FB</a>
+        <a href="#membership" data-nav="membership" aria-label="YouTube">YT</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
